@@ -4,6 +4,7 @@ namespace Magarrent\LaravelCurrencyFormatter;
 
 class Currency {
 
+    private String $currency = 'USD';
     private Array $currencyOptions;
 
 
@@ -33,7 +34,7 @@ class Currency {
      * @return String
      */
     public function format(Float $money , Bool $zeroDecimals = false): String {
-        $format = '';
+        $format = $money < 0 ? '-' : '';
 
         if($this->currencyOptions['symbolOnLeft']) {
             $format .= $this->currencyOptions['symbol'];
@@ -41,7 +42,7 @@ class Currency {
             if($this->currencyOptions['spaceBetweenAmountAndSymbol']) $format .= ' ';
         }
 
-        $format .= number_format($money,  $zeroDecimals ? 0 : $this->currencyOptions['decimalDigits'], $this->currencyOptions['decimalSeparator'], $this->currencyOptions['thousandsSeparator']);
+        $format .= number_format(abs($money),  $zeroDecimals ? 0 : $this->currencyOptions['decimalDigits'], $this->currencyOptions['decimalSeparator'], $this->currencyOptions['thousandsSeparator']);
 
         if (!$this->currencyOptions['symbolOnLeft']) {
             if ($this->currencyOptions['spaceBetweenAmountAndSymbol']) $format .= ' ';
