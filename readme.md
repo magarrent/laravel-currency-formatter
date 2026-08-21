@@ -27,6 +27,9 @@ Currency::currency("BTC")->format(256)          // 256.00000000Ƀ
 
 Currency::currency("USD")->format(123456789)    // $123,456,789.00
 Currency::currency("EUR")->format(123456789)    // 123.456.789,00 €
+
+Currency::currency("USD")->format(-1234.5)      // -$1,234.50
+Currency::currency("EUR")->format(-1234.5)      // -1.234,50 €
 ```
 
 **Use custom currency Symbol**
