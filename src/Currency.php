@@ -53,6 +53,12 @@ class Currency {
         return $format;
     }
 
+    public function formatAccounting(Float $money): String {
+        $formatted = $this->format(abs($money));
+
+        return $money < 0 ? "({$formatted})" : $formatted;
+    }
+
     public function setSymbol(String $customSymbol) {
         $this->currencyOptions['symbol'] = $customSymbol;
 

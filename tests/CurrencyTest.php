@@ -20,4 +20,18 @@ class CurrencyTest extends TestCase
 
         $this->assertSame('-1.234,50 €', $currency->format(-1234.5));
     }
+
+    public function test_accounting_format_wraps_negative_amounts_in_parentheses(): void
+    {
+        $currency = (new Currency())->currency('USD');
+
+        $this->assertSame('($1,234.50)', $currency->formatAccounting(-1234.5));
+    }
+
+    public function test_accounting_format_preserves_positive_amounts(): void
+    {
+        $currency = (new Currency())->currency('EUR');
+
+        $this->assertSame('1.234,50 €', $currency->formatAccounting(1234.5));
+    }
 }
